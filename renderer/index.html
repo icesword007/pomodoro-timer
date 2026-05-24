@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Tab 导航 -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="timer">计时器</button>
+    <button class="tab" data-tab="tasks">任务</button>
+    <button class="tab" data-tab="stats">统计</button>
+  </nav>
+
+  <!-- 计时器 Tab -->
+  <section id="tab-timer" class="tab-content active">
+    <div class="mode-label" id="modeLabel">专注</div>
+
+    <!-- SVG 进度环 -->
+    <div class="timer-ring-wrap">
+      <svg class="timer-ring" viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="88"/>
+        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"
+          stroke-dasharray="553" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+    </div>
+
+    <!-- 番茄计数 -->
+    <div class="pomodoro-count">
+      <span id="todayCount">0</span> 个番茄 · 今日
+    </div>
+
+    <!-- 当前任务 -->
+    <div class="current-task-bar" id="currentTaskBar">
+      <span id="currentTaskName">无绑定任务</span>
+      <button class="btn-link" id="clearTaskBtn" style="display:none">×</button>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="btn btn-secondary" id="resetBtn">重置</button>
+      <button class="btn btn-primary" id="startBtn">开始</button>
+      <button class="btn btn-secondary" id="skipBtn">跳过</button>
+    </div>
+
+    <!-- 序列指示点 -->
+    <div class="session-dots" id="sessionDots"></div>
+  </section>
+
+  <!-- 任务 Tab -->
+  <section id="tab-tasks" class="tab-content">
+    <div class="task-input-row">
+      <input type="text" id="taskInput" placeholder="添加新任务，回车确认" maxlength="50"/>
+      <button class="btn btn-primary btn-sm" id="addTaskBtn">添加</button>
+    </div>
+    <ul class="task-list" id="taskList"></ul>
+    <div class="task-empty" id="taskEmpty">暂无任务，先添加一个吧</div>
+  </section>
+
+  <!-- 统计 Tab -->
+  <section id="tab-stats" class="tab-content">
+    <div class="stats-header">
+      <button class="stat-range active" data-range="week">本周</button>
+      <button class="stat-range" data-range="month">本月</button>
+    </div>
+    <canvas id="statsChart" width="380" height="200"></canvas>
+    <div class="stats-summary">
+      <div class="stat-item">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">总番茄数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="statHours">0h</div>
+        <div class="stat-label">专注时长</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label">连续天数</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
